@@ -1,0 +1,1 @@
+C:/Users/user/Desktop/shopify-projects/daydev-fashion-store/AGENTS.md

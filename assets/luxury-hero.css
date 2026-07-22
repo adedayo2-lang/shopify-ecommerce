@@ -1,0 +1,96 @@
+.luxury-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: white;
+}
+
+.luxury-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.luxury-hero .page-width {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.luxury-hero__content {
+  max-width: 650px;
+}
+
+.luxury-hero__content--left {
+  text-align: left;
+  margin-right: auto;
+}
+
+.luxury-hero__content--center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.luxury-hero__content--right {
+  text-align: right;
+  margin-left: auto;
+}
+
+.luxury-hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.luxury-hero p {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.luxury-hero .button {
+  display: inline-block;
+  background: #fff;
+  color: #111;
+  padding: 14px 34px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.luxury-hero .button:hover {
+  background: #111;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .luxury-hero {
+    min-height: 80vh;
+  }
+
+  .luxury-hero .page-width {
+    padding: 0 20px;
+  }
+
+  .luxury-hero__content,
+  .luxury-hero__content--left,
+  .luxury-hero__content--center,
+  .luxury-hero__content--right {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .luxury-hero h1 {
+    font-size: 3rem;
+  }
+}

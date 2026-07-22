@@ -1,0 +1,85 @@
+{{ 'luxury-hero.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="luxury-hero"
+  {% if section.settings.background_image %}
+    style="background-image:url('{{ section.settings.background_image | image_url: width: 2000 }}');"
+  {% endif %}
+>
+  <div class="page-width">
+    <div class="luxury-hero__content luxury-hero__content--{{ section.settings.content_alignment }}">
+      <h1>{{ section.settings.heading }}</h1>
+
+      <p>{{ section.settings.description }}</p>
+
+      {% if section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="button">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "DAYDEV FASHION"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Premium Clothing for Modern People"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hero"
+    }
+  ]
+}
+{% endschema %}
